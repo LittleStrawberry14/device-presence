@@ -1,0 +1,24 @@
+{
+	"name": "device-presence",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"build": "rollup -c",
+		"test": "bun test"
+	},
+	"overrides": {
+		"@swc/core": "1.16.22",
+		"rollup-plugin-swc3": "0.12.2"
+	},
+	"devDependencies": {
+		"@types/bun": "latest",
+		"@types/react": "^19.2.7",
+		"@unbound-app/api": "1.1.2",
+		"@unbound-app/cli": "3.6.3",
+		"oxlint": "^1.94.0",
+		"react": "^19.3.1",
+		"react-native": "^0.86.0",
+		"rollup": "4.68.7",
+		"typescript": "^7.0.2"
+	}
+}

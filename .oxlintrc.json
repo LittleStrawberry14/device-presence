@@ -1,0 +1,3 @@
+{
+	"ignorePatterns": ["dist/**", "src/unbound-i18n.d.ts", "src/unbound-settings.d.ts"]
+}

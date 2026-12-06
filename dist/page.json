@@ -1,0 +1,32 @@
+{
+	"frontmatter": {
+		"media": [
+			{
+				"image": "media/settings.png",
+				"alt": "Device Presence settings showing Mobile, Desktop, Web, Console, and VR, with VR selected."
+			},
+			{
+				"image": "media/profile.png",
+				"alt": "A Discord profile with VR, console, and mobile icons displayed by Platform Indicators for separate sessions."
+			}
+		]
+	},
+	"media": [
+		{
+			"path": "media/settings.png",
+			"kind": "image",
+			"width": 1390,
+			"height": 888,
+			"thumbhash": "SwYCDICviXh0iIeFh3ZgnAa3eA==",
+			"bytes": 830028
+		},
+		{
+			"path": "media/profile.png",
+			"kind": "image",
+			"width": 608,
+			"height": 262,
+			"thumbhash": "U2UGC4A7aHWMdgeYl2B4lY8=",
+			"bytes": 108304
+		}
+	]
+}

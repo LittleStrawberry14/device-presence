@@ -1,0 +1,9 @@
+{
+	"DEVICE": "Show this phone as",
+	"DEVICE_HINT": "Changes briefly reconnect Discord. If you're in a call, the change waits until you leave.",
+	"MOBILE": "Mobile (actual device)",
+	"DESKTOP": "Desktop",
+	"WEB": "Web",
+	"CONSOLE": "Console",
+	"VR": "VR (Meta Quest 3)"
+}
