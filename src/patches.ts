@@ -41,10 +41,13 @@ export function patchDevicePresence(): void {
 	let pending = true;
 	let choice = settings.device;
 	let timer: ReturnType<typeof setTimeout> | undefined;
-	const current = () =>
-		Object.values(sessions.getSessions() ?? {}).find(
+	const current = () => {
+		if (!socket.sessionId) return;
+
+		return Object.values(sessions.getSessions() ?? {}).find(
 			(session) => session.sessionId === socket.sessionId,
 		)?.clientInfo?.client;
+	};
 	const reconnect = () => {
 		try {
 			socket.webSocket?.close(1000, 'Device presence changed');
@@ -66,7 +69,7 @@ export function patchDevicePresence(): void {
 	for (const method of ['_doIdentify', '_doFastConnectIdentify'] as const) {
 		if (typeof socket[method] !== 'function') continue;
 		patcher.instead(socket, method, ({ original, args, this: self }) => {
-			pending = false;
+			// Fast connect can send its payload before this hook. Check the server's session before clearing pending.
 			return identifyAs(properties, choice, () => original.apply(self, args));
 		});
 	}
@@ -81,6 +84,7 @@ export function patchDevicePresence(): void {
 	);
 	flux.onStoreChange(voice, schedule);
 	flux.onStoreChange(sessions, schedule);
+	flux.onAction('CONNECTION_OPEN', schedule);
 	schedule();
 	restore = () => {
 		pending = false;
